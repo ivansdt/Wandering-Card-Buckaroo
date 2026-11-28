@@ -22,6 +22,9 @@ export default class Game {
         this.playButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 150 - 65, 'assets/buttons/boton-jugar.png', 'assets/buttons/boton-jugar-a.png');
         this.playButton.isSelected = true;
         this.input.onButton = this.playButton;
+        this.resumeButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 310 - 65, 'assets/buttons/boton-reanudar.png', 'assets/buttons/boton-reanudar-a.png');
+        this.exitButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 40 - 65, 'assets/buttons/boton-salir.png', 'assets/buttons/boton-salir-a.png');
+        this.restartButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 130 - 65, 'assets/buttons/boton-reiniciar.png', 'assets/buttons/boton-reiniciar-a.png');
         this.tutorialButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 60 - 65, 'assets/buttons/boton-reglas.png', 'assets/buttons/boton-reglas-a.png');
         this.bg.src = 'assets/bg/wildwest-bg.png';
         this.logo.src = 'assets/logo/title.png';
@@ -153,14 +156,24 @@ export default class Game {
                 this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
             } else if (this.input.gameState == Input.GAME_STATES.PAUSE) {
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
-                this.ctx.strokeText("PAUSA", this.canvas.width / 2, offset);
-                this.ctx.fillText("PAUSA", this.canvas.width / 2, offset);
-                this.ctx.font = '40px Aseprite';
-                this.ctx.lineWidth = 4;
-                this.ctx.strokeText("Presiona Escape para regresar", this.canvas.width / 2, this.canvas.height - offset - 70);
-                this.ctx.fillText("Presiona Escape para regresar", this.canvas.width / 2, this.canvas.height - offset - 70);
-                this.ctx.strokeText("Presiona R para reiniciar el juego", this.canvas.width / 2, this.canvas.height - offset);
-                this.ctx.fillText("Presiona R para reiniciar el juego", this.canvas.width / 2, this.canvas.height - offset);
+                this.ctx.strokeText("PAUSA", this.canvas.width / 2, offset - 50);
+                this.ctx.fillText("PAUSA", this.canvas.width / 2, offset - 50);
+                this.resumeButton.Draw(this.canvas, this.ctx);
+                this.restartButton.Draw(this.canvas, this.ctx);
+                this.exitButton.Draw(this.canvas, this.ctx);
+                this.tutorialButton.y = this.canvas.height - 220 - 65;
+                this.tutorialButton.Draw(this.canvas, this.ctx);
+                this.ctx.lineWidth = 3;
+                this.ctx.font = "14px Aseprite";
+                this.ctx.direction = "ltr";
+                this.ctx.textAlign = "left";
+                this.ctx.textBaseline = "bottom";
+                this.ctx.strokeText('W/S - Mover de boton', 6, this.canvas.height - 6);
+                this.ctx.fillText('W/S - Mover de boton', 6, this.canvas.height - 6);
+                this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                this.ctx.strokeText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
+                this.ctx.fillText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
             } else {
                 this.battle.Draw();
             }
@@ -168,6 +181,7 @@ export default class Game {
             this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
             this.ctx.drawImage(this.logo, this.canvas.width / 2 - this.logo.width / 2, 30, this.logo.width, this.logo.height);
             this.playButton.Draw(this.canvas, this.ctx);
+            this.tutorialButton.y = this.canvas.height - 60 - 65;
             this.tutorialButton.Draw(this.canvas, this.ctx);
             this.ctx.lineWidth = 3;
             this.ctx.font = "14px Aseprite";
@@ -175,8 +189,10 @@ export default class Game {
             this.ctx.textAlign = "left";
             this.ctx.textBaseline = "bottom";
             // this.ctx.fillText('S - Mover hacia abajo', 10, this.canvas.height - 40);
-            this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6);
-            this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6);
+            this.ctx.strokeText('W/S - Mover de boton', 6, this.canvas.height - 6);
+            this.ctx.fillText('W/S - Mover de boton', 6, this.canvas.height - 6);
+            this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+            this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
         }
         this.ctx.restore();
     }

@@ -22,6 +22,7 @@ export default class Input {
         this.keys = new Array();
         this.nodeNumber = 0;
         this.zoneNumber = 0;
+        this.pauseNumber = 0;
         this.lastNode = 0;
         this.lastZone = 0;
         this.onSection = Input.SECTION.HAND;
@@ -42,10 +43,10 @@ export default class Input {
     OnKeyDown(e, game, player, battle) {
         if (this.gameState == Input.GAME_STATES.TITLE) {
 
-            if (e.key == "s") {
+            if (e.key == "s" || e.key == "S") {
                 this.SelectingButton(game.tutorialButton);
             }
-            if (e.key == "w") {
+            if (e.key == "w" || e.key == "W") {
                 this.SelectingButton(game.playButton);
             }
 
@@ -86,7 +87,7 @@ export default class Input {
 
         else if (this.gameState == Input.GAME_STATES.PLAY || this.gameState == Input.GAME_STATES.PAUSE) {
             if (e.key == "Escape") {
-                this.TogglePause();
+                this.TogglePause(game);
             }
             if (this.gameState == Input.GAME_STATES.PLAY) {
 
@@ -189,40 +190,78 @@ export default class Input {
                     }
                 }
             } else if (this.gameState == Input.GAME_STATES.PAUSE) {
-                if (e.key == "r" || e.key == "R") {
-                    game.player = null;
-                    game.rival = null;
-                    game.battle = null;
-                    this.lastState = this.gameState;
-                    this.onSection = Input.SECTION.HAND;
-                    this.gameState = Input.GAME_STATES.PLAY;
-                    game.CreateBattle();
+                if (e.key == "s" || e.key == "S") {
+                    if (this.pauseNumber < 3) {
+                        this.pauseNumber++;
+                    }
                 }
 
-                if (e.key == "m" | e.key == "M") {
-                    game.player = null;
-                    game.rival = null;
-                    game.battle = null;
-                    this.lastState = this.gameState;
-                    this.gameState = Input.GAME_STATES.TITLE;
+                if (e.key == "w" || e.key == "W") {
+                    if (this.pauseNumber > 0) {
+                        this.pauseNumber--;
+                    }
                 }
 
+                switch (this.pauseNumber) {
+                    case 0:
+                        this.SelectingButton(game.resumeButton);
+                        break;
+                    case 1:
+                        this.SelectingButton(game.tutorialButton);
+                        break;
+                    case 2:
+                        this.SelectingButton(game.restartButton);
+                        break;
+                    case 3:
+                        this.SelectingButton(game.exitButton);
+                        break;
+                    default:
+                        console.log("button doesnt exist ?");
+                }
 
-                if (e.key == "t" | e.key == "T") {
-                    this.lastState = this.gameState;
-                    this.gameState = Input.GAME_STATES.TUTORIAL;
+                if (e.key == "Enter") {
+                    switch (this.onButton) {
+                        case game.resumeButton:
+                            this.TogglePause(game);
+                            break;
+                        case game.tutorialButton:
+                            this.lastState = this.gameState;
+                            this.gameState = Input.GAME_STATES.TUTORIAL;
+                            break;
+                        case game.restartButton:
+                            game.player = null;
+                            game.rival = null;
+                            game.battle = null;
+                            this.lastState = this.gameState;
+                            this.onSection = Input.SECTION.HAND;
+                            this.gameState = Input.GAME_STATES.PLAY;
+                            game.CreateBattle();
+                            break;
+                        case game.exitButton:
+                            game.player = null;
+                            game.rival = null;
+                            game.battle = null;
+                            this.lastState = this.gameState;
+                            this.gameState = Input.GAME_STATES.TITLE;
+                            this.SelectingButton(game.playButton);
+                            break;
+                        default:
+                            console.log("cant perform button action that doesnt exist ?");
+                    }
                 }
             }
         }
     }
 
-    TogglePause() {
+    TogglePause(game) {
         if (this.gameState == Input.GAME_STATES.PAUSE) {
             this.lastState = this.gameState;
             this.gameState = Input.GAME_STATES.PLAY
         } else {
             this.lastState = this.gameState;
             this.gameState = Input.GAME_STATES.PAUSE
+            this.SelectingButton(game.resumeButton);
+            this.pauseNumber = 0;
         }
     }
 
