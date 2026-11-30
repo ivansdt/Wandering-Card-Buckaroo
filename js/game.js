@@ -208,6 +208,8 @@ export default class Game {
                 this.ctx.fillText("PAUSA", this.canvas.width / 2, offset - 50);
                 this.resumeButton.Draw(this.canvas, this.ctx);
                 this.restartButton.Draw(this.canvas, this.ctx);
+                this.exitButton.y = this.canvas.height - 40 - 65;
+
                 this.exitButton.Draw(this.canvas, this.ctx);
                 this.tutorialButton.y = this.canvas.height - 220 - 65;
                 this.tutorialButton.Draw(this.canvas, this.ctx);
