@@ -12,20 +12,24 @@ export default class Game {
         this.bg = new Image();
         this.logo = new Image();
         this.tutorial = new Image();
-        this.player = new Player("Mike", 'assets/entities/player-side.png');
-        this.rival = new Rival("Mouse", 'assets/entities/ban-leader-side.png');
-
+        this.player = new Player("John Stranger", 'assets/entities/player-side.png');
+        this.rivals = {
+            rival1: new Rival("Goblin", 'assets/entities/goblin.png'),
+            rival2: new Rival("The Bandit Leader", 'assets/entities/ban-leader-side.png')
+        }
         window.addEventListener('keydown', (e) => this.input.OnKeyDown(e, this, this.player, this.battle));
     }
 
     Start() {
-        this.playButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 150 - 65, 'assets/buttons/boton-jugar.png', 'assets/buttons/boton-jugar-a.png');
+        this.playButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 150 - 65, 150, 65, 'assets/buttons/boton-jugar.png', 'assets/buttons/boton-jugar-a.png');
         this.playButton.isSelected = true;
         this.input.onButton = this.playButton;
-        this.resumeButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 310 - 65, 'assets/buttons/boton-reanudar.png', 'assets/buttons/boton-reanudar-a.png');
-        this.exitButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 40 - 65, 'assets/buttons/boton-salir.png', 'assets/buttons/boton-salir-a.png');
-        this.restartButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 130 - 65, 'assets/buttons/boton-reiniciar.png', 'assets/buttons/boton-reiniciar-a.png');
-        this.tutorialButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 60 - 65, 'assets/buttons/boton-reglas.png', 'assets/buttons/boton-reglas-a.png');
+        this.resumeButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 310 - 65, 150, 65, 'assets/buttons/boton-reanudar.png', 'assets/buttons/boton-reanudar-a.png');
+        this.exitButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 40 - 65, 150, 65, 'assets/buttons/boton-salir.png', 'assets/buttons/boton-salir-a.png');
+        this.restartButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 130 - 65, 150, 65, 'assets/buttons/boton-reiniciar.png', 'assets/buttons/boton-reiniciar-a.png');
+        this.tutorialButton = new Button(this.canvas.width / 2 - 75, this.canvas.height - 60 - 65, 150, 65, 'assets/buttons/boton-reglas.png', 'assets/buttons/boton-reglas-a.png');
+        this.goblinPoster = new Button(this.canvas.width / 2 - 125 - 160, this.canvas.height - 300 - 65, 250, 250, 'assets/buttons/poster-goblin.png', 'assets/buttons/poster-goblin-a.png');
+        this.blPoster = new Button(this.canvas.width / 2 - 125 + 160, this.canvas.height - 300 - 65, 250, 250, 'assets/buttons/poster-bl.png', 'assets/buttons/poster-bl-a.png');
         this.bg.src = 'assets/bg/wildwest-bg.png';
         this.logo.src = 'assets/logo/title.png';
         this.tutorial.src = 'assets/misc/Tutorial.png';
@@ -33,13 +37,22 @@ export default class Game {
         requestAnimationFrame((time) => this.Loop(time));
     }
 
-    CreateBattle() {
+    CreateBattle(rivalSelected) {
 
         if (!this.player) {
-            this.player = new Player("Mike", 'assets/entities/player-side.png');
+            this.player = new Player("John Stranger", 'assets/entities/player-side.png');
         }
         if (!this.rival) {
-            this.rival = new Rival("Mouse", 'assets/entities/ban-leader-side.png');
+            switch (rivalSelected) {
+                case "Goblin":
+                    this.rival = new Rival(rivalSelected, 'assets/entities/goblin.png');
+                    break;
+                case "The Bandit Leader":
+                    this.rival = new Rival(rivalSelected, 'assets/entities/ban-leader-side.png');
+                    break;
+                default:
+                    this.rival = new Rival("Mouse", 'assets/entities/ban-leader-side.png');
+            }
         }
 
         this.player.sizeX = this.player.sprite.width * 1.5;
@@ -70,19 +83,42 @@ export default class Game {
             "Cheese Amulet",
         ];
 
-        const rvlDeck = [
-            "Bandit Leader",
-            "Bandit Leader",
-            "Bandit Leader",
-            "Bandit Leader",
-            "Sheriff Badge",
-            "Sheriff Badge",
-            "Sheriff Badge",
-            "Cheese Moon",
-            "Cheese Moon",
-            "Cheese Moon",
-            //"Cheese Moon",
-        ];
+        let rvlDeck;
+
+        switch (this.rival.name) {
+            case "Goblin":
+                rvlDeck = [
+                    "Big Iron",
+                    "Big Iron",
+                    "Sheriff Badge",
+                    "Sheriff Badge",
+                    "Mysterious Stranger",
+                    "Mysterious Stranger",
+                    "Mysterious Stranger",
+                    "Mysterious Stranger",
+                    "Bandit Leader",
+                    "Bandit Leader",
+                    "Bandit Leader",
+                    "Goon",
+                    "Goon",
+                ];
+                break;
+            case "The Bandit Leader":
+                rvlDeck = [
+                    "Bandit Leader",
+                    "Bandit Leader",
+                    "Bandit Leader",
+                    "Bandit Leader",
+                    "Sheriff Badge",
+                    "Sheriff Badge",
+                    "Sheriff Badge",
+                    "Cheese Moon",
+                    "Cheese Moon",
+                    "Cheese Moon",
+                ];
+            default:
+                rvlDeck = plrDeck;
+        }
 
         this.player.CreateDeck(plrDeck);
         this.rival.CreateDeck(rvlDeck);
@@ -128,8 +164,32 @@ export default class Game {
         this.ctx.textAlign = "center";
         this.ctx.textBaseline = "middle";
         this.ctx.font = 'bold 80px Aseprite'
-        if (this.input.gameState != Input.GAME_STATES.TITLE) {
-            if (this.input.gameState == Input.GAME_STATES.TUTORIAL) {
+
+        switch (this.input.gameState) {
+            case Input.GAME_STATES.TITLE:
+                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
+                this.ctx.drawImage(this.logo, this.canvas.width / 2 - this.logo.width / 2, 30, this.logo.width, this.logo.height);
+                this.playButton.Draw(this.canvas, this.ctx);
+                this.tutorialButton.y = this.canvas.height - 60 - 65;
+                this.tutorialButton.Draw(this.canvas, this.ctx);
+                this.ctx.lineWidth = 3;
+                this.ctx.font = "14px Aseprite";
+                this.ctx.direction = "ltr";
+                this.ctx.textAlign = "left";
+                this.ctx.textBaseline = "bottom";
+                this.ctx.strokeText('W/S - Mover de boton', 6, this.canvas.height - 6);
+                this.ctx.fillText('W/S - Mover de boton', 6, this.canvas.height - 6);
+                this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                break;
+            case Input.GAME_STATES.SELECT:
+                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
+                this.ctx.strokeText("SELECCIONAR RIVAL", this.canvas.width / 2, offset - 50);
+                this.ctx.fillText("SELECCIONAR RIVAL", this.canvas.width / 2, offset - 50);
+                this.goblinPoster.Draw(this.canvas, this.ctx);
+                this.blPoster.Draw(this.canvas, this.ctx);
+                break;
+            case Input.GAME_STATES.TUTORIAL:
                 this.ctx.drawImage(this.tutorial, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.lineWidth = 3;
                 this.ctx.font = "14px Aseprite";
@@ -138,23 +198,11 @@ export default class Game {
                 this.ctx.textBaseline = "bottom";
                 this.ctx.strokeText('Esc / Enter - Regresar', 6, this.canvas.height - 6);
                 this.ctx.fillText('Esc / Enter - Regresar', 6, this.canvas.height - 6);
-            } else if (this.input.gameState == Input.GAME_STATES.WIN) {
-                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
-                this.ctx.strokeText("VICTORIA", this.canvas.width / 2, offset);
-                this.ctx.fillText("VICTORIA", this.canvas.width / 2, offset);
-                this.ctx.font = '30px Aseprite';
-                this.ctx.lineWidth = 4;
-                this.ctx.strokeText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
-                this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
-            } else if (this.input.gameState == Input.GAME_STATES.LOSE) {
-                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
-                this.ctx.strokeText("DERROTA", this.canvas.width / 2, offset);
-                this.ctx.fillText("DERROTA", this.canvas.width / 2, offset);
-                this.ctx.font = '30px Aseprite';
-                this.ctx.lineWidth = 4;
-                this.ctx.strokeText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
-                this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
-            } else if (this.input.gameState == Input.GAME_STATES.PAUSE) {
+                break;
+            case Input.GAME_STATES.PLAY:
+                this.battle.Draw();
+                break;
+            case Input.GAME_STATES.PAUSE:
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.strokeText("PAUSA", this.canvas.width / 2, offset - 50);
                 this.ctx.fillText("PAUSA", this.canvas.width / 2, offset - 50);
@@ -174,26 +222,45 @@ export default class Game {
                 this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
                 this.ctx.strokeText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
                 this.ctx.fillText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
-            } else {
-                this.battle.Draw();
-            }
-        } else {
-            this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
-            this.ctx.drawImage(this.logo, this.canvas.width / 2 - this.logo.width / 2, 30, this.logo.width, this.logo.height);
-            this.playButton.Draw(this.canvas, this.ctx);
-            this.tutorialButton.y = this.canvas.height - 60 - 65;
-            this.tutorialButton.Draw(this.canvas, this.ctx);
-            this.ctx.lineWidth = 3;
-            this.ctx.font = "14px Aseprite";
-            this.ctx.direction = "ltr";
-            this.ctx.textAlign = "left";
-            this.ctx.textBaseline = "bottom";
-            // this.ctx.fillText('S - Mover hacia abajo', 10, this.canvas.height - 40);
-            this.ctx.strokeText('W/S - Mover de boton', 6, this.canvas.height - 6);
-            this.ctx.fillText('W/S - Mover de boton', 6, this.canvas.height - 6);
-            this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
-            this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                break;
+            case Input.GAME_STATES.WIN:
+                this.input.SelectingButton(this.exitButton);
+                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
+                this.ctx.strokeText("VICTORIA", this.canvas.width / 2, offset);
+                this.ctx.fillText("VICTORIA", this.canvas.width / 2, offset);
+                this.ctx.lineWidth = 3;
+                this.ctx.font = "14px Aseprite";
+                this.ctx.direction = "ltr";
+                this.ctx.textAlign = "left";
+                this.ctx.textBaseline = "bottom";
+                this.exitButton.y = this.canvas.height - offset - this.exitButton.height / 2;
+                this.exitButton.Draw(this.canvas, this.ctx);
+                this.ctx.strokeText('Esc/Enter - Salir', 6, this.canvas.height - 6);
+                this.ctx.fillText('Esc/Enter - Salir', 6, this.canvas.height - 6);
+                // this.ctx.strokeText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
+                // this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
+                break;
+            case Input.GAME_STATES.LOSE:
+                this.input.SelectingButton(this.exitButton);
+                this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
+                this.ctx.strokeText("DERROTA", this.canvas.width / 2, offset);
+                this.ctx.fillText("DERROTA", this.canvas.width / 2, offset);
+                this.ctx.lineWidth = 3;
+                this.ctx.font = "14px Aseprite";
+                this.ctx.direction = "ltr";
+                this.ctx.textAlign = "left";
+                this.ctx.textBaseline = "bottom";
+                this.exitButton.y = this.canvas.height - offset - this.exitButton.height / 2;
+                this.exitButton.Draw(this.canvas, this.ctx);
+                this.ctx.strokeText('Esc/Enter - Salir', 6, this.canvas.height - 6);
+                this.ctx.fillText('Esc/Enter - Salir', 6, this.canvas.height - 6);
+                // this.ctx.strokeText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
+                // this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
+                break;
+            default:
+                console.warn("invalid game state");
         }
+
         this.ctx.restore();
     }
 

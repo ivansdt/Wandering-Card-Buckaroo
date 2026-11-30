@@ -1,9 +1,9 @@
 export default class Button {
-    constructor(x, y, spriteOff, spriteOn) {
+    constructor(x, y, width, height, spriteOff, spriteOn) {
         this.x = x;
         this.y = y;
-        this.width = 150;
-        this.height = 65;
+        this.width = width;
+        this.height = height;
         this.sprite = new Image();
         this.spriteOff = spriteOff;
         this.spriteOn = spriteOn;

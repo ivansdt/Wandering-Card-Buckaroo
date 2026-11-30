@@ -196,10 +196,10 @@ export default class Entity {
         // card.Effect(zones[zoneIndex]);
         card.isSelected = false;
         this.cardsPlayed++;
-        console.log("played " + card.name);
+        // console.log("played " + card.name);
         return true;
       } else {
-        //console.log("couldnt play " + card.name + " in zone " + (zoneIndex + 1));
+        // console.log("couldnt play " + card.name + " in zone " + (zoneIndex + 1));
         return false;
       }
     } else {

@@ -14,11 +14,11 @@ export default class Rival extends Entity {
                 if (availableCards.length > 0) {
                     let randomIndex = Math.floor(Math.random() * availableCards.length);
                     let chosenCard = availableCards[randomIndex];
-                    console.log("attempting to play " + chosenCard.name + " on zone " + (i + 1));
+                    // console.log("attempting to play " + chosenCard.name + " on zone " + (i + 1));
                     availableCards.splice(randomIndex, 1)
                     isPlayed = this.PlayCard(battle.rvlZones, i, chosenCard)
                 } else {
-                    console.log("moving to next zone " + (i + 2));
+                    // console.log("moving to next zone " + (i + 2));
                     break;
                 }
             }
@@ -95,12 +95,12 @@ export default class Rival extends Entity {
                     if (!chosenCard) {
                         availableCards = new Array();
                     } else {
-                        //console.log("attempting to play " + chosenCard.name + " on zone " + (i + 1));
+                        // console.log("attempting to play " + chosenCard.name + " on zone " + (i + 1));
                         availableCards.splice(availableCards.indexOf(chosenCard), 1)
                         isPlayed = this.PlayCard(battle.rvlZones, i, chosenCard)
                     }
                 } else {
-                    console.log("moving to next zone " + (i + 2));
+                    // console.log("moving to next zone " + (i + 2));
                     break;
                 }
             }
