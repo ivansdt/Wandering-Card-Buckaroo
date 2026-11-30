@@ -629,7 +629,7 @@ export default class Battle {
         let descLines = this.player.hand[this.input.nodeNumber].desc.split('\n');
         let flavorLines = this.player.hand[this.input.nodeNumber].flavor.split('\n');
         this.ctx.save();
-        this.ctx.fillStyle = "#000000";
+        this.ctx.fillStyle = "#000000d3";
         this.ctx.font = "bold 38px Aseprite";
         this.ctx.textAlign = "left";
         this.ctx.textBaseline = "top";
