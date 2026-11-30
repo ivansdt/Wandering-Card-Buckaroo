@@ -237,6 +237,7 @@ export default class Game {
                 this.ctx.fillText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
                 break;
             case Input.GAME_STATES.WIN:
+                if (this.input.onButton != this.exitButton) this.input.SelectingButton(this.exitButton);
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.strokeText("VICTORIA", this.canvas.width / 2, offset);
                 this.ctx.fillText("VICTORIA", this.canvas.width / 2, offset);
@@ -253,6 +254,7 @@ export default class Game {
                 // this.ctx.fillText("Presiona Escape para regresar al menu principal", this.canvas.width / 2, this.canvas.height - offset);
                 break;
             case Input.GAME_STATES.LOSE:
+                if (this.input.onButton != this.exitButton) this.input.SelectingButton(this.exitButton);
                 this.input.SelectingButton(this.exitButton);
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.strokeText("DERROTA", this.canvas.width / 2, offset);

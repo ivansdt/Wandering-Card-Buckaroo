@@ -421,10 +421,8 @@ export default class Battle {
             this.CompareValues(this.plrScore, this.rvlScore)
             if (this.plrLife <= 0) {
                 this.EndBattle(Input.GAME_STATES.LOSE);
-                this.input.SelectingButton(this.exitButton);
             } else if (this.rvlLife <= 0) {
                 this.EndBattle(Input.GAME_STATES.WIN);
-                this.input.SelectingButton(this.exitButton);
             } else {
                 this.GetCardsFromDeck(this.player);
                 this.GetCardsFromDeck(this.rival);
