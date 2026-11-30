@@ -610,7 +610,6 @@ export default class Battle {
         this.rival.y = 260 - this.rival.sprite.height / 2;
 
         if (this.player.sprite.complete && this.player.sprite.naturalWidth !== 0) {
-            console.log("drawing plr");
             this.player.Draw(this.ctx);
         }
         if (this.rival.sprite.complete && this.rival.sprite.naturalWidth !== 0) {

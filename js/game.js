@@ -55,8 +55,8 @@ export default class Game {
             }
         }
 
-        this.player.sizeX = this.player.sprite.width * 1.5;
-        this.player.sizeY = this.player.sprite.height * 1.5;
+        this.player.sizeX = 66 * 1.5;
+        this.player.sizeY = 66 * 1.5;
 
         this.rival.sizeX = this.rival.sprite.width * 1.5;
         this.rival.sizeY = this.rival.sprite.height * 1.5;
