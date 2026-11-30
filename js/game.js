@@ -87,6 +87,14 @@ export default class Game {
 
         switch (this.rival.name) {
             case "Goblin":
+                /*
+                rvlDeck = new Array();
+                for (let i = 0; i < 14; i++) {
+                    var randomCard = plrDeck[Math.floor(Math.random() * plrDeck.length)];
+                    rvlDeck.push(randomCard);
+                }
+                console.log(rvlDeck);
+                */
                 rvlDeck = [
                     "Big Iron",
                     "Big Iron",
@@ -101,6 +109,10 @@ export default class Game {
                     "Bandit Leader",
                     "Goon",
                     "Goon",
+                    "Cheese Amulet",
+                    "Cheese Amulet",
+                    "Cheese Moon",
+                    "Cheese Moon"
                 ];
                 break;
             case "Bandit Leader":
