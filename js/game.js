@@ -87,6 +87,7 @@ export default class Game {
 
         switch (this.rival.name) {
             case "Goblin":
+                console.log("GB DECK");
                 rvlDeck = [
                     "Big Iron",
                     "Big Iron",
@@ -104,6 +105,7 @@ export default class Game {
                 ];
                 break;
             case "The Bandit Leader":
+                console.log("BL DECK");
                 rvlDeck = [
                     "Bandit Leader",
                     "Bandit Leader",
@@ -116,7 +118,9 @@ export default class Game {
                     "Cheese Moon",
                     "Cheese Moon",
                 ];
+                break;
             default:
+                console.log("DF DECK");
                 rvlDeck = plrDeck;
         }
 

@@ -452,6 +452,7 @@ export default class Battle {
         this.TurnHandler();
         this.canvas = canvas;
         this.ctx = ctx;
+        this.input.onSection = Input.SECTION.HAND;
         this.state = Battle.DUEL_STATE.PLAYING;
 
         // testeo de carta en zona
@@ -609,6 +610,7 @@ export default class Battle {
         this.rival.y = 260 - this.rival.sprite.height / 2;
 
         if (this.player.sprite.complete && this.player.sprite.naturalWidth !== 0) {
+            console.log("drawing plr");
             this.player.Draw(this.ctx);
         }
         if (this.rival.sprite.complete && this.rival.sprite.naturalWidth !== 0) {
@@ -707,7 +709,7 @@ export default class Battle {
                     this.ctx.fillText("Esc - Pausa", offsetX, this.canvas.height - offsetY - 14 - 4);
                     break;
                 default:
-                    console.log("invalid section");
+                    console.log("invalid section (" + this.input.onSection + ")");
             }
         } else {
             this.ctx.strokeText("Esc - Pausa", offsetX, this.canvas.height - offsetY);

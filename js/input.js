@@ -285,7 +285,6 @@ export default class Input {
     }
 
     TogglePause(game) {
-        this.onSection = this.lastSection
         if (this.gameState == Input.GAME_STATES.PAUSE) {
             this.lastState = this.gameState;
             this.gameState = Input.GAME_STATES.PLAY
