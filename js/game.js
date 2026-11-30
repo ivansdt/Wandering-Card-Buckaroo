@@ -226,7 +226,6 @@ export default class Game {
                 this.ctx.fillText('Esc - Reanudar', 6, this.canvas.height - 6 - 28 - 8);
                 break;
             case Input.GAME_STATES.WIN:
-                this.input.SelectingButton(this.exitButton);
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.strokeText("VICTORIA", this.canvas.width / 2, offset);
                 this.ctx.fillText("VICTORIA", this.canvas.width / 2, offset);
