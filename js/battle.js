@@ -484,7 +484,7 @@ export default class Battle {
                     case "Goblin":
                         wasPlayed = this.rival.PlayRandomCard(this);
                         break;
-                    case "The Bandit Leader":
+                    case "Bandit Leader":
                         wasPlayed = this.rival.PlayBanditLeaderStrat(this);
                         break;
                     default:

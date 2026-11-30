@@ -85,7 +85,7 @@ export default class Input {
                     } else if (this.onButton == game.blPoster) {
                         this.lastState = this.gameState;
                         this.gameState = Input.GAME_STATES.PLAY;
-                        game.CreateBattle("The Bandit Leader");
+                        game.CreateBattle("Bandit Leader");
                     }
                 }
                 break;

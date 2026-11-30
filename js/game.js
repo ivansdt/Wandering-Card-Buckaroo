@@ -15,7 +15,7 @@ export default class Game {
         this.player = new Player("John Stranger", 'assets/entities/player-side.png');
         this.rivals = {
             rival1: new Rival("Goblin", 'assets/entities/goblin.png'),
-            rival2: new Rival("The Bandit Leader", 'assets/entities/ban-leader-side.png')
+            rival2: new Rival("Bandit Leader", 'assets/entities/ban-leader-side.png')
         }
         window.addEventListener('keydown', (e) => this.input.OnKeyDown(e, this, this.player, this.battle));
     }
@@ -47,7 +47,7 @@ export default class Game {
                 case "Goblin":
                     this.rival = new Rival(rivalSelected, 'assets/entities/goblin.png');
                     break;
-                case "The Bandit Leader":
+                case "Bandit Leader":
                     this.rival = new Rival(rivalSelected, 'assets/entities/ban-leader-side.png');
                     break;
                 default:
@@ -103,7 +103,7 @@ export default class Game {
                     "Goon",
                 ];
                 break;
-            case "The Bandit Leader":
+            case "Bandit Leader":
                 rvlDeck = [
                     "Bandit Leader",
                     "Bandit Leader",
