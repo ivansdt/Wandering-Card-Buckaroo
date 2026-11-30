@@ -107,7 +107,7 @@ export default class Battle {
             if (zones[i].cards[Card.CARD_TYPE.CREATURE]) {
                 totalValue += zones[i].cards[Card.CARD_TYPE.CREATURE].value;
             }
-            console.log("value of " + (i + 1) + " zones: " + totalValue);
+            // console.log("value of " + (i + 1) + " zones: " + totalValue);
         }
         return totalValue;
     }
@@ -115,14 +115,14 @@ export default class Battle {
     CompareValues(totalValueP, totalValueR) {
         if (totalValueP > totalValueR) {
             this.rvlLife -= totalValueP - totalValueR
-            console.log("Player wins the round");
+            // console.log("Player wins the round");
             return this.player;
         } else if (totalValueP < totalValueR) {
             this.plrLife -= totalValueR - totalValueP
-            console.log("Rival wins the round");
+            // console.log("Rival wins the round");
             return this.rival;
         } else {
-            console.log("It's a tie");
+            // console.log("It's a tie");
             return null;
         }
     }
@@ -131,7 +131,7 @@ export default class Battle {
         for (let i = 0; i < maxZones; i++) {
             for (let j = 0; j < zones[i].cards.length; j++) {
                 if (zones[i].cards[j]) {
-                    console.log("doing turn effect for " + zones[i].cards[j].name + " on zone " + i)
+                    // console.log("doing turn effect for " + zones[i].cards[j].name + " on zone " + i)
                     zones[i].cards[j].TurnEffect(ent, zones, zones[i]);
                 }
             }
@@ -313,15 +313,15 @@ export default class Battle {
         this.ctx.textBaseline = "top";
         this.ctx.direction = "ltr";
 
-        this.ctx.strokeText("Jugador", offsetX, offsetY);
-        this.ctx.fillText("Jugador", offsetX, offsetY);
+        this.ctx.strokeText(this.player.name, offsetX, offsetY);
+        this.ctx.fillText(this.player.name, offsetX, offsetY);
 
         this.ctx.textAlign = "right";
         this.ctx.textBaseline = "top";
         this.ctx.direction = "rtl";
 
-        this.ctx.strokeText("Rival", this.canvas.width - offsetX, offsetY);
-        this.ctx.fillText("Rival", this.canvas.width - offsetX, offsetY);
+        this.ctx.strokeText(this.rival.name, this.canvas.width - offsetX, offsetY);
+        this.ctx.fillText(this.rival.name, this.canvas.width - offsetX, offsetY);
 
         this.ctx.textAlign = "center";
         this.ctx.textBaseline = "middle";
@@ -405,15 +405,15 @@ export default class Battle {
     async EndTurn(entity) {
 
         if (this.isPlrTurn) {
-            console.log("now rival turn");
+            // console.log("now rival turn");
             this.isPlrTurn = false;
             this.DeleteHand(this.player, this.player.hand);
             // calculo de puntos aqui
             await delay(1500);
             this.state = Battle.DUEL_STATE.CALC;
-            console.log("PLAYER SCORE:");
+            // console.log("PLAYER SCORE:");
             this.plrScore = this.CalculateValue(this.plrZones);
-            console.log("RIVAL SCORE:");
+            // console.log("RIVAL SCORE:");
             this.rvlScore = this.CalculateValue(this.rvlZones);
             await delay(1500);
             this.state = Battle.DUEL_STATE.REVEAL;
@@ -435,7 +435,7 @@ export default class Battle {
 
         } else {
             this.DeleteHand(this.rival, this.rival.hand);
-            console.log("now player turn");
+            // console.log("now player turn");
             this.isPlrTurn = true;
             this.input.SelectingNode(this.player.hand);
             this.TurnHandler();
@@ -452,6 +452,7 @@ export default class Battle {
         this.TurnHandler();
         this.canvas = canvas;
         this.ctx = ctx;
+        this.input.onSection = Input.SECTION.HAND;
         this.state = Battle.DUEL_STATE.PLAYING;
 
         // testeo de carta en zona
@@ -467,7 +468,7 @@ export default class Battle {
     }
 
     EndBattle(finishState) {
-        console.log("ENDING GAME");
+        // console.log("ENDING GAME");
         this.input.ResetZone();
         this.input.ResetNode();
         this.input.gameState = finishState;
@@ -478,7 +479,17 @@ export default class Battle {
         if (!this.isPlrTurn) {
             for (let i = 0; i < 3; i++) {
                 await delay(1000);
-                let wasPlayed = this.rival.PlayBanditLeaderStrat(this);
+                let wasPlayed;
+                switch (this.rival.name) {
+                    case "Goblin":
+                        wasPlayed = this.rival.PlayRandomCard(this);
+                        break;
+                    case "Bandit Leader":
+                        wasPlayed = this.rival.PlayBanditLeaderStrat(this);
+                        break;
+                    default:
+                        wasPlayed = this.rival.PlayRandomCard(this);
+                }
                 if (!wasPlayed) {
                     break;
                 }
@@ -489,7 +500,7 @@ export default class Battle {
             if (this.player.cardsPlayed >= 3 || this.player.hand.length <= 0) {
                 this.input.ResetNode();
                 if (this.player.cardsPlayed < 3 && this.player.hand.length <= 0) {
-                    console.log("no more cards");
+                    // console.log("no more cards");
                     await delay(1000);
                 }
                 this.EndTurn(this.player);
@@ -595,8 +606,8 @@ export default class Battle {
         this.player.x = this.canvas.width / 8 * 2 - 30 - this.player.sprite.width * 1.5 + 10 - offsetX;
         this.player.y = 220;
 
-        this.rival.x = this.canvas.width - (this.canvas.width / 8 * 2) + 30 + offsetX;
-        this.rival.y = 200;
+        this.rival.x = this.canvas.width - (this.canvas.width / 8 * 2) + 20 + offsetX + this.rival.sprite.width / 3;
+        this.rival.y = 260 - this.rival.sprite.height / 2;
 
         if (this.player.sprite.complete && this.player.sprite.naturalWidth !== 0) {
             this.player.Draw(this.ctx);
@@ -617,7 +628,7 @@ export default class Battle {
         let descLines = this.player.hand[this.input.nodeNumber].desc.split('\n');
         let flavorLines = this.player.hand[this.input.nodeNumber].flavor.split('\n');
         this.ctx.save();
-        this.ctx.fillStyle = "#000000";
+        this.ctx.fillStyle = "#000000d3";
         this.ctx.font = "bold 38px Aseprite";
         this.ctx.textAlign = "left";
         this.ctx.textBaseline = "top";
@@ -697,7 +708,7 @@ export default class Battle {
                     this.ctx.fillText("Esc - Pausa", offsetX, this.canvas.height - offsetY - 14 - 4);
                     break;
                 default:
-                    console.log("invalid section");
+                    console.log("invalid section (" + this.input.onSection + ")");
             }
         } else {
             this.ctx.strokeText("Esc - Pausa", offsetX, this.canvas.height - offsetY);

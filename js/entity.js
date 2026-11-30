@@ -196,10 +196,10 @@ export default class Entity {
         // card.Effect(zones[zoneIndex]);
         card.isSelected = false;
         this.cardsPlayed++;
-        console.log("played " + card.name);
+        // console.log("played " + card.name);
         return true;
       } else {
-        //console.log("couldnt play " + card.name + " in zone " + (zoneIndex + 1));
+        // console.log("couldnt play " + card.name + " in zone " + (zoneIndex + 1));
         return false;
       }
     } else {
@@ -218,7 +218,6 @@ export default class Entity {
   Draw(ctx) {
     ctx.save();
     //ctx.translate(this.x  - (this.scaleX * 10), this.y);
-    //console.log(this.scaleY);
     ctx.drawImage(this.sprite, this.x + (this.sizeX - (this.sizeX * this.scaleX)) / 2, this.y + (this.sizeY - (this.sizeY * this.scaleY)), this.sizeX * this.scaleX, this.sizeY * this.scaleY);
     ctx.restore();
   }

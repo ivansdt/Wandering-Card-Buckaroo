@@ -247,10 +247,10 @@ export default class Card {
                 break;
             case "Cow-Cowboy":
                 if (playedCard.name == "Cow-Cowboy" && thisZone.cards[Card.CARD_TYPE.CREATURE] && thisZone.cards[Card.CARD_TYPE.CREATURE].name == this.name) {
-                    console.log("(" + zones.indexOf(thisZone) + ") DOING CCB EFFECT (FROM " + thisZone.cards[Card.CARD_TYPE.CREATURE].value + ")");
+                    // console.log("(" + zones.indexOf(thisZone) + ") DOING CCB EFFECT (FROM " + thisZone.cards[Card.CARD_TYPE.CREATURE].value + ")");
                     thisZone.cards[Card.CARD_TYPE.CREATURE].bonusValues["Cow-Cowboy"] = (ent.counts[this.name] - 1) * 2;
                     thisZone.cards[Card.CARD_TYPE.CREATURE].value = this.DoCardMath(thisZone.cards[Card.CARD_TYPE.CREATURE]);
-                    console.log("(" + zones.indexOf(thisZone) + ") CCB NOW " + thisZone.cards[Card.CARD_TYPE.CREATURE].value);
+                    // console.log("(" + zones.indexOf(thisZone) + ") CCB NOW " + thisZone.cards[Card.CARD_TYPE.CREATURE].value);
                     //zones[i].cards[Card.CARD_TYPE.CREATURE].value = zones[i].cards[Card.CARD_TYPE.CREATURE].initValue + zones[i].cards[Card.CARD_TYPE.CREATURE].bonusValue + ((ent.counts[this.name] - 1) * 2);
                     //zones[i].cards[Card.CARD_TYPE.CREATURE].value *= zones[i].cards[Card.CARD_TYPE.CREATURE].multValue;
                 }
