@@ -289,7 +289,7 @@ export default class Card {
                             thisZone.cards[Card.CARD_TYPE.CREATURE].PlayEffect(ent, thisZone.cards[Card.CARD_TYPE.CREATURE], zones, thisZone);
                             break;
                         default:
-                            console.log("invalid cowboy creature");
+                            //console.log("invalid cowboy creature");
                     }
                     for (let i = 0; i < zones.length; i++) {
                         if (!this.played && zones[i].cards[Card.CARD_TYPE.CREATURE] && zones[i].cards[Card.CARD_TYPE.CREATURE].name == "Cow-Cowboy") {
