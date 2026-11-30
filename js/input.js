@@ -72,6 +72,11 @@ export default class Input {
                 if (e.key == "d" || e.key == "D") {
                     this.SelectingButton(game.blPoster);
                 }
+                if (e.key == "Escape") {
+                    this.lastState = this.gameState;
+                    this.gameState = Input.GAME_STATES.TITLE;
+                    this.SelectingButton(game.playButton);
+                }
                 if (e.key == "Enter") {
                     if (this.onButton == game.goblinPoster) {
                         this.lastState = this.gameState;
@@ -250,13 +255,14 @@ export default class Input {
                                 this.gameState = Input.GAME_STATES.TUTORIAL;
                                 break;
                             case game.restartButton:
+                                let currentRival = game.rival;
                                 game.player = null;
                                 game.rival = null;
                                 game.battle = null;
                                 this.lastState = this.gameState;
                                 this.onSection = Input.SECTION.HAND;
                                 this.gameState = Input.GAME_STATES.PLAY;
-                                game.CreateBattle();
+                                game.CreateBattle(currentRival.name);
                                 break;
                             case game.exitButton:
                                 game.player = null;

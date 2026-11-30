@@ -186,6 +186,17 @@ export default class Game {
                 this.ctx.drawImage(this.bg, 0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.strokeText("SELECCIONAR RIVAL", this.canvas.width / 2, offset - 50);
                 this.ctx.fillText("SELECCIONAR RIVAL", this.canvas.width / 2, offset - 50);
+                this.ctx.lineWidth = 3;
+                this.ctx.font = "14px Aseprite";
+                this.ctx.direction = "ltr";
+                this.ctx.textAlign = "left";
+                this.ctx.textBaseline = "bottom";
+                this.ctx.strokeText('A/D - Cambiar de rival', 6, this.canvas.height - 6);
+                this.ctx.fillText('A/D - Cambiar de rival', 6, this.canvas.height - 6);
+                this.ctx.strokeText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                this.ctx.fillText('Enter - Seleccionar', 6, this.canvas.height - 6 - 14 - 4);
+                this.ctx.strokeText('Escape - Regresar', 6, this.canvas.height - 6 - 28 - 8);
+                this.ctx.fillText('Escape - Regresar', 6, this.canvas.height - 6 - 28 - 8);
                 this.goblinPoster.Draw(this.canvas, this.ctx);
                 this.blPoster.Draw(this.canvas, this.ctx);
                 break;
