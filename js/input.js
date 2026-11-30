@@ -109,6 +109,7 @@ export default class Input {
                     game.battle = null;
                     this.lastState = this.gameState;
                     this.gameState = Input.GAME_STATES.TITLE;
+                    this.input.SelectingButton(game.playButton);
                 }
                 break;
             case Input.GAME_STATES.PLAY:
@@ -284,6 +285,7 @@ export default class Input {
     }
 
     TogglePause(game) {
+        this.onSection = this.lastSection
         if (this.gameState == Input.GAME_STATES.PAUSE) {
             this.lastState = this.gameState;
             this.gameState = Input.GAME_STATES.PLAY
