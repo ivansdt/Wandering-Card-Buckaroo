@@ -297,7 +297,7 @@ export default class Card {
                         }
                     }
                     for (let i = 0; i < zones.length; i++) {
-                        if (!this.played && zones[i].cards[Card.CARD_TYPE.CREATURE] && zones[i].cards[Card.CARD_TYPE.CREATURE].name == "Mysterious Stranger") {
+                        if (!this.played && zones[i].cards[Card.CARD_TYPE.CREATURE] && thisZone.cards[Card.CARD_TYPE.CREATURE].name == "Cow-Cowboy" && zones[i].cards[Card.CARD_TYPE.CREATURE].name == "Mysterious Stranger") {
                             zones[i].cards[Card.CARD_TYPE.CREATURE].minusValues["Mysterious Stranger"]--;
                             zones[i].cards[Card.CARD_TYPE.CREATURE].value = this.DoCardMath(zones[i].cards[Card.CARD_TYPE.CREATURE]);
                         }
